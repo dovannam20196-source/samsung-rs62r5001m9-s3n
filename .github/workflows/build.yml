@@ -10,32 +10,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
-      - name: Install PlatformIO & esptool
-        run: |
-          pip install -U platformio esptool
+      - name: Install PlatformIO
+        run: pip install -U platformio
 
       - name: Build project
-        run: |
-          pio run
+        run: pio run
 
       - name: Merge binary for 0x0 flashing
         run: |
           BUILD_DIR=".pio/build/esp32-s3-devkitc-1"
-          python -m esptool --chip esp32s3 merge_bin -o samsung_s3_test_0x0.bin \
+          ESPTOOL=$(find ~/.platformio/packages -name "esptool.py" | head -n 1)
+          python "$ESPTOOL" --chip esp32s3 merge_bin -o samsung_s3_test_0x0.bin \
             --flash_mode dio --flash_freq 80m --flash_size 16MB \
-            0x0 $BUILD_DIR/bootloader.bin \
-            0x8000 $BUILD_DIR/partitions.bin \
-            0x10000 $BUILD_DIR/firmware.bin
+            0x0 "$BUILD_DIR/bootloader.bin" \
+            0x8000 "$BUILD_DIR/partitions.bin" \
+            0x10000 "$BUILD_DIR/firmware.bin"
 
       - name: Upload merged .bin artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: samsung-s3-firmware-0x0
           path: samsung_s3_test_0x0.bin
