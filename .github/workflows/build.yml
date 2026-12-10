@@ -17,8 +17,8 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install PlatformIO
-        run: pip install -U platformio
+      - name: Install PlatformIO and esptool
+        run: pip install -U platformio esptool
 
       - name: Build project
         run: pio run
@@ -26,9 +26,8 @@ jobs:
       - name: Merge binary for 0x0 flashing
         run: |
           BUILD_DIR=".pio/build/esp32-s3-devkitc-1"
-          ESPTOOL=$(find ~/.platformio/packages -name "esptool.py" | head -n 1)
-          python "$ESPTOOL" --chip esp32s3 merge_bin -o samsung_s3_test_0x0.bin \
-            --flash_mode dio --flash_freq 80m --flash_size 16MB \
+          esptool --chip esp32s3 merge-bin -o samsung_s3_test_0x0.bin \
+            --flash-mode dio --flash-freq 80m --flash-size 16MB \
             0x0 "$BUILD_DIR/bootloader.bin" \
             0x8000 "$BUILD_DIR/partitions.bin" \
             0x10000 "$BUILD_DIR/firmware.bin"
