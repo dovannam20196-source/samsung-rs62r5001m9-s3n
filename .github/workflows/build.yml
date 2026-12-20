@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,14 +29,15 @@ jobs:
       - name: Merge binary for 0x0 flashing
         run: |
           BUILD_DIR=".pio/build/esp32-s3-devkitc-1"
-          esptool --chip esp32s3 merge-bin -o samsung_s3_test_0x0.bin \
-            --flash-mode dio --flash-freq 80m --flash-size 16MB \
+          esptool --chip esp32s3 merge-bin -o samsung_s3_v1_0x0.bin \
+            --flash_mode dio --flash_freq 80m --flash_size 16MB \
             0x0 "$BUILD_DIR/bootloader.bin" \
             0x8000 "$BUILD_DIR/partitions.bin" \
             0x10000 "$BUILD_DIR/firmware.bin"
 
-      - name: Upload merged .bin artifact
-        uses: actions/upload-artifact@v5
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: samsung-s3-firmware-0x0
-          path: samsung_s3_test_0x0.bin
+          tag_name: latest
+          name: Firmware Samsung S3 V1.0 (0x0)
+          files: samsung_s3_v1_0x0.bin
