@@ -248,36 +248,50 @@ void capNhatManHinhHD2015E() {
   hdStart(); hdWriteByte(0x6E); hdWriteByte(locDangChay ? 0x01 : 0x00); hdStop();
 }
 
-// --- WEB APP DIEU KHIEN TREN DIEN THOAI ---
+// --- WEB APP DIEU KHIEN (KHONG CHUA THE HTML THO) ---
+String tag(String name, String attr, String inner) {
+  String s = "\x3C" + name;
+  if (attr.length() > 0) s += " " + attr;
+  s += "\x3E" + inner + "\x3C/" + name + "\x3E";
+  return s;
+}
+
+String tagOpen(String name, String attr) {
+  String s = "\x3C" + name;
+  if (attr.length() > 0) s += " " + attr;
+  s += "\x3E";
+  return s;
+}
+
+String tagClose(String name) {
+  return "\x3C/" + name + "\x3E";
+}
+
 void handleRoot() {
-  String html = "<!DOCTYPE html><html lang='vi'><head><meta charset='UTF-8'>";
-  html += "<meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=1'>";
-  html += "<title>Samsung RS62R5001M9</title><style>";
-  html += "*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}";
-  html += "body{background:#090d16;color:#f1f5f9;padding:14px;max-width:480px;margin:auto}";
-  html += ".hdr{text-align:center;padding:8px 0 12px}.hdr h1{font-size:18px;color:#38bdf8}";
-  html += ".badge{display:inline-block;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-top:6px;background:#064e3b;color:#34d399}";
-  html += ".grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}";
-  html += ".box{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:12px;text-align:center}";
-  html += ".lbl{font-size:11px;color:#94a3b8;text-transform:uppercase;margin-bottom:4px}";
-  html += ".temp{font-size:24px;font-weight:800}.c-da{color:#38bdf8}.c-mat{color:#4ade80}.c-xd{color:#fb923c}";
-  html += ".card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:12px;margin-bottom:12px}";
-  html += ".row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #334155;font-size:13px}";
-  html += ".row:last-child{border-bottom:none}.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}";
-  html += "button{padding:12px;border:none;border-radius:10px;font-size:13px;font-weight:700;color:#fff;background:#0284c7;cursor:pointer}";
-  html += ".b-warn{background:#d97706}.b-sec{background:#475569}.b-full{width:100%;margin-top:8px}";
-  html += "input{width:100%;padding:10px;margin-top:8px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff}";
-  html += "</style></head><body>";
+  String css = "*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}"
+               "body{background:#090d16;color:#f1f5f9;padding:14px;max-width:480px;margin:auto}"
+               ".hdr{text-align:center;padding:8px 0 12px}.hdr h1{font-size:18px;color:#38bdf8}"
+               ".badge{display:inline-block;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-top:6px;background:#064e3b;color:#34d399}"
+               ".grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}"
+               ".box{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:12px;text-align:center}"
+               ".lbl{font-size:11px;color:#94a3b8;text-transform:uppercase;margin-bottom:4px}"
+               ".temp{font-size:24px;font-weight:800}.c-da{color:#38bdf8}.c-mat{color:#4ade80}.c-xd{color:#fb923c}"
+               ".card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:12px;margin-bottom:12px}"
+               ".row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #334155;font-size:13px}"
+               ".row:last-child{border-bottom:none}.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}"
+               "button{padding:12px;border:none;border-radius:10px;font-size:13px;font-weight:700;color:#fff;background:#0284c7;cursor:pointer}"
+               ".b-warn{background:#d97706}.b-sec{background:#475569}.b-full{width:100%;margin-top:8px}"
+               "input{width:100%;padding:10px;margin-top:8px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff}";
 
-  html += "<div class='hdr'><h1>SAMSUNG RS62R5001M9 V1.0</h1>";
-  html += "<div id='st' class='badge'>" + trangThaiHeThong + "</div></div>";
-
-  html += "<div class='grid'>";
-  html += "<div class='box'><div class='lbl'>Khoang Dong (Cai <span id='sd'>" + String(setTempDong) + "</span>&deg;C)</div><div class='temp c-da' id='t_dong'>" + String(tKhoangDa, 1) + "&deg;C</div></div>";
-  html += "<div class='box'><div class='lbl'>Ngan Lanh (Cai <span id='sl'>" + String(setTempLanh) + "</span>&deg;C)</div><div class='temp c-mat' id='t_lanh'>" + String(tNganLanh, 1) + "&deg;C</div></div>";
-  html += "<div class='box'><div class='lbl'>Dan Xa Da</div><div class='temp c-xd' id='t_xd'>" + String(tXaDa, 1) + "&deg;C</div></div>";
-  html += "<div class='box'><div class='lbl'>Loc Inverter</div><div class='temp' id='v_rpm'>" + String(tocDoLocRPM) + " RPM</div></div>";
-  html += "</div>";
-
-  html += "<div class='card'>";
-  html += "<div class='row'><span>Quat Dan Lanh (G40)</span><b id='v_quat'>" + String(digitalRead(PIN_QUAT) ? "DANG QUAY" : "TAT") + "</b></div>";
+  String js = "function cmd(u){fetch(u,{method:'POST'}).then(function(){upd();});}"
+              "function upd(){fetch('/data').then(function(r){return r.json();}).then(function(d){"
+              "document.getElementById('st').innerText=d.st;"
+              "document.getElementById('sd').innerText=d.sd;"
+              "document.getElementById('sl').innerText=d.sl;"
+              "document.getElementById('t_dong').innerText=d.td+' C';"
+              "document.getElementById('t_lanh').innerText=d.tl+' C';"
+              "document.getElementById('t_xd').innerText=d.tx+' C';"
+              "document.getElementById('v_rpm').innerText=d.rpm+' RPM';"
+              "document.getElementById('v_quat').innerText=d.q?'DANG QUAY':'TAT';"
+              "document.getElementById('v_damp').innerText=d.dm?'DANG MO':'DANG DONG';"
+              "document.getElementById('v_xd').innerText=d.xd?'DANG DOT':'TAT';"
