@@ -249,55 +249,35 @@ void capNhatManHinhHD2015E() {
 }
 
 // --- WEB APP DIEU KHIEN TREN DIEN THOAI ---
-const char INDEX_HTML[] PROGMEM = R"rawliteral(
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Samsung RS62R5001M9 V1.0</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif}
-body{background:#090d16;color:#f1f5f9;padding:14px;max-width:480px;margin:auto}
-.hdr{text-align:center;padding:8px 0 12px}.hdr h1{font-size:18px;color:#38bdf8}
-.badge{display:inline-block;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-top:6px;background:#064e3b;color:#34d399}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.box{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:12px;text-align:center}
-.lbl{font-size:11px;color:#94a3b8;text-transform:uppercase;margin-bottom:4px}
-.temp{font-size:24px;font-weight:800}.c-da{color:#38bdf8}.c-mat{color:#4ade80}.c-xd{color:#fb923c}
-.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:12px;margin-bottom:12px}
-.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #334155;font-size:13px}
-.row:last-child{border-bottom:none}.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-button{padding:12px;border:none;border-radius:10px;font-size:13px;font-weight:700;color:#fff;background:#0284c7;cursor:pointer}
-.b-warn{background:#d97706}.b-sec{background:#475569}.b-full{width:100%;margin-top:8px}
-input{width:100%;padding:10px;margin-top:8px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff}
-</style>
-</head>
-<body>
-<div class="hdr">
-  <h1>SAMSUNG RS62R5001M9 V1.0</h1>
-  <div id="st" class="badge">DANG KET NOI...</div>
-</div>
+void handleRoot() {
+  String html = "<!DOCTYPE html><html lang='vi'><head><meta charset='UTF-8'>";
+  html += "<meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=1'>";
+  html += "<title>Samsung RS62R5001M9</title><style>";
+  html += "*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}";
+  html += "body{background:#090d16;color:#f1f5f9;padding:14px;max-width:480px;margin:auto}";
+  html += ".hdr{text-align:center;padding:8px 0 12px}.hdr h1{font-size:18px;color:#38bdf8}";
+  html += ".badge{display:inline-block;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-top:6px;background:#064e3b;color:#34d399}";
+  html += ".grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}";
+  html += ".box{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:12px;text-align:center}";
+  html += ".lbl{font-size:11px;color:#94a3b8;text-transform:uppercase;margin-bottom:4px}";
+  html += ".temp{font-size:24px;font-weight:800}.c-da{color:#38bdf8}.c-mat{color:#4ade80}.c-xd{color:#fb923c}";
+  html += ".card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:12px;margin-bottom:12px}";
+  html += ".row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #334155;font-size:13px}";
+  html += ".row:last-child{border-bottom:none}.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}";
+  html += "button{padding:12px;border:none;border-radius:10px;font-size:13px;font-weight:700;color:#fff;background:#0284c7;cursor:pointer}";
+  html += ".b-warn{background:#d97706}.b-sec{background:#475569}.b-full{width:100%;margin-top:8px}";
+  html += "input{width:100%;padding:10px;margin-top:8px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff}";
+  html += "</style></head><body>";
 
-<div class="grid">
-  <div class="box"><div class="lbl">Khoang Dong (Cai <span id="sd">-19</span>&deg;C)</div><div class="temp c-da" id="t_dong">--.-&deg;C</div></div>
-  <div class="box"><div class="lbl">Ngan Lanh (Cai <span id="sl">3</span>&deg;C)</div><div class="temp c-mat" id="t_lanh">--.-&deg;C</div></div>
-  <div class="box"><div class="lbl">Dan Xa Da</div><div class="temp c-xd" id="t_xd">--.-&deg;C</div></div>
-  <div class="box"><div class="lbl">Loc Inverter</div><div class="temp" id="v_rpm">0 RPM</div></div>
-</div>
+  html += "<div class='hdr'><h1>SAMSUNG RS62R5001M9 V1.0</h1>";
+  html += "<div id='st' class='badge'>" + trangThaiHeThong + "</div></div>";
 
-<div class="card">
-  <div class="row"><span>Quat Dan Lanh (G40)</span><b id="v_quat">--</b></div>
-  <div class="row"><span>Cua Gio Damper (G4-7)</span><b id="v_damp">--</b></div>
-  <div class="row"><span>Thanh Say Xa Da (G41)</span><b id="v_xd">--</b></div>
-  <div class="row"><span>Cua Dong / Cua Lanh</span><b id="v_cua">--</b></div>
-  <div class="row"><span>Ma Phim HD2015E (HEX)</span><b id="v_key">0x00</b></div>
-</div>
+  html += "<div class='grid'>";
+  html += "<div class='box'><div class='lbl'>Khoang Dong (Cai <span id='sd'>" + String(setTempDong) + "</span>&deg;C)</div><div class='temp c-da' id='t_dong'>" + String(tKhoangDa, 1) + "&deg;C</div></div>";
+  html += "<div class='box'><div class='lbl'>Ngan Lanh (Cai <span id='sl'>" + String(setTempLanh) + "</span>&deg;C)</div><div class='temp c-mat' id='t_lanh'>" + String(tNganLanh, 1) + "&deg;C</div></div>";
+  html += "<div class='box'><div class='lbl'>Dan Xa Da</div><div class='temp c-xd' id='t_xd'>" + String(tXaDa, 1) + "&deg;C</div></div>";
+  html += "<div class='box'><div class='lbl'>Loc Inverter</div><div class='temp' id='v_rpm'>" + String(tocDoLocRPM) + " RPM</div></div>";
+  html += "</div>";
 
-<div class="card">
-  <div class="btns">
-    <button onclick="cmd('/set?f=-17')">DONG -17&deg;C</button>
-    <button onclick="cmd('/set?f=-20')">DONG -20&deg;C</button>
-    <button onclick="cmd('/set?r=3')">LANH 3&deg;C</button>
-    <button onclick="cmd('/set?r=5')">LANH 5&deg;C</button>
-  </div>
+  html += "<div class='card'>";
+  html += "<div class='row'><span>Quat Dan Lanh (G40)</span><b id='v_quat'>" + String(digitalRead(PIN_QUAT) ? "DANG QUAY" : "TAT") + "</b></div>";
