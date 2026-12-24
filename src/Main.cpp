@@ -155,7 +155,11 @@ float docNhietDoSamsung(int pin, float r25, float giaTriCu, bool khoiTao) {
   }
   for (int i = 0; i < 24; i++) {
     for (int j = i + 1; j < 25; j++) {
-      if (mau[j] < mau[i]) { int t = mau[i]; mau[i] = mau[j]; mau[j] = t; }
+      if (mau[j] < mau[i]) {
+        int t = mau[i];
+        mau[i] = mau[j];
+        mau[j] = t;
+      }
     }
   }
   long tong = 0;
@@ -277,3 +281,4 @@ void handleRoot() {
 
   html += "<div class='card'>";
   html += "<div class='row'><span>Quat Dan Lanh (G40)</span><b id='v_quat'>" + String(digitalRead(PIN_QUAT) ? "DANG QUAY" : "TAT") + "</b></div>";
+  html += "<div class='row'><span>Cua Gio Damper (G4-7)</span><b id='v_damp'>" + String(damperDangMo ? "DANG MO" : "DANG DONG") + "</b></div>";
